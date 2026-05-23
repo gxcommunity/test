@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lord Store | Premium Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            /* FUNDO ESCURO NEUTRO (GRADIENTE SUAVE, NÃO É A LUA) */
+            background: radial-gradient(circle at center, #1a1a1c 0%, #111112 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 50px 20px;
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* HEADER DA LOJA */
+        .shop-header {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .shop-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .shop-header p {
+            color: #888;
+            font-size: 15px;
+        }
+
+        /* CATEGORIA - ETQUETA SUPERIOR */
+        .category-label {
+            background: rgba(255, 255, 255, 0.05); /* Leve transparência */
+            backdrop-filter: blur(5px); /* Efeito de desfoque */
+            padding: 8px 18px;
+            border-radius: 8px; /* Cantos arredondados sutis */
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.08); /* Borda fina e clara */
+        }
+
+        /* GRID DE PRODUTOS */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px; /* Espaçamento entre os cards */
+            margin-bottom: 50px;
+        }
+
+        /* CARD DO PRODUTO (O CORAÇÃO DO ESTILO) */
+        .product-card {
+            background: rgba(255, 255, 255, 0.03); /* Fundo quase invisível */
+            backdrop-filter: blur(10px); /* Efeito de vidro foscado */
+            border: 1px solid rgba(255, 255, 255, 0.08); /* Borda fina e premium */
+            border-radius: 18px; /* Cantos bem arredondados */
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            border-color: rgba(255, 255, 255, 0.2); /* Borda fica mais clara no hover */
+            transform: translateY(-5px); /* Card sobe levemente */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* BANNER DO PRODUTO - ONDE FICARIA A IMAGEM */
+        .card-banner {
+            width: 100%;
+            height: 140px;
+            background-color: #1a1a1d; /* Cor de fundo para o preview */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #444;
+            font-weight: 700;
+            font-size: 14px;
+            position: relative;
+        }
+
+        /* BADGE DE ESGOTADO (REPLICADO DA IMAGEM) */
+        .sold-out-badge {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6); /* Camada escura */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 16px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        /* CONTEÚDO DO CARD */
+        .card-body {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: #ccc;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            line-height: 1.4;
+            min-height: 36px; /* Mantém a altura para cards sem estoque */
+        }
+
+        /* LINHA DO PREÇO */
+        .price-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .price-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        /* ÍCONE PEQUENO (REPLICADO O RAIO/DIAMANTE) */
+        .icon-detail {
+            color: #007bff; /* Azul padrão */
+            font-size: 16px;
+        }
+
+        /* TEXTO DO PIX */
+        .pix-disclaimer {
+            font-size: 10px;
+            color: #666;
+            margin-bottom: 18px;
+        }
+
+        /* BOTÃO DETALHES (REPLICADO DA IMAGEM) */
+        .btn-view {
+            width: 100%;
+            padding: 11px;
+            background: rgba(255, 255, 255, 0.08); /* Sutilmente claro */
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px; /* Cantos arredondados sutis */
+            color: #ddd;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-view:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <div class="shop-header">
+            <h1>Lord Store Digital</h1>
+            <p>Selecione o produto ideal para sua infraestrutura.</p>
+        </div>
+
+        <div class="category-label">Interfaces & Código</div>
+        
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <div class="card-banner">
+                    INTERFACE PREVIEW
+                </div>
+                <div class="card-body">
+                    <h3 class="product-name">PACK HTML MASTER<br>VENDAS AUTOMÁTICAS</h3>
+                    <div class="price-line">
+                        <span class="price-value">R$ 29,90</span>
+                        <span class="icon-detail">⚡</span> </div>
+                    <p class="pix-disclaimer">À vista no PIX</p>
+                    <button class="btn-view">Ver Detalhes</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-banner">
+                    <div class="sold-out-badge">ESGOTADO</div>
+                    PREVIEW
+                </div>
+                <div class="card-body">
+                    <h3 class="product-name">DASHBOARD ULTIMATE<br>PREMIUM EDITION</h3>
+                    <div class="price-line">
+                        <span class="price-value">R$ 89,00</span>
+                        <span class="icon-detail">⚡</span>
+                    </div>
+                    <p class="pix-disclaimer">À vista no PIX</p>
+                    <button class="btn-view">Ver Detalhes</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-banner">
+                    PREVIEW
+                </div>
+                <div class="card-body">
+                    <h3 class="product-name">LANDING PAGE GHOST<br>MINIMALIST</h3>
+                    <div class="price-line">
+                        <span class="price-value">R$ 15,00</span>
+                        <span class="icon-detail">⚡</span>
+                    </div>
+                    <p class="pix-disclaimer">À vista no PIX</p>
+                    <button class="btn-view">Ver Detalhes</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-label">Serviços & Bots</div>
+        
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <div class="card-banner">
+                    BOT PREVIEW
+                </div>
+                <div class="card-body">
+                    <h3 class="product-name">BOT DE VENDAS V3<br>DISCORD INTEGRADO</h3>
+                    <div class="price-line">
+                        <span class="price-value">R$ 49,90 +</span>
+                        <span class="icon-detail" style="color: #10b981;">💎</span> </div>
+                    <p class="pix-disclaimer">À vista no PIX</p>
+                    <button class="btn-view">Ver Detalhes</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
